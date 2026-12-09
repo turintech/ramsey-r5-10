@@ -4,6 +4,8 @@
 \usepackage{lmodern}
 \input{glyphtounicode}
 \pdfgentounicode=1
+% Real space characters between words, so that copying and text extraction keep the spaces.
+\pdfinterwordspaceon
 \usepackage[margin=1.15in]{geometry}
 \usepackage{amssymb,graphicx,booktabs,multicol}
 \usepackage[hidelinks,pdftitle={R(5,10) >= 150},pdfauthor={Leslie Kanthan, Mike Basios, Greg Lavender, Carl Ledbetter}]{hyperref}
@@ -178,7 +180,9 @@ of our own and three written by other people, independently of this work.
 \begin{table}[ht]
 \centering
 \caption{Programs run on the colouring. All seven report that there is no
-red $K_5$ and no blue $K_{10}$.}\label{tab:checkers}
+red $K_5$ and no blue $K_{10}$. Times are for one core of an AMD Ryzen~9
+9950X, except the last, which is for one core of an AMD Ryzen~9
+5900X.}\label{tab:checkers}
 \small
 \begin{tabular}{llll}
 \toprule
@@ -219,7 +223,9 @@ of~\cite{NRT} in its repository~\cite{GR}; we ran its code unchanged on our
 colouring, written in that repository's file format. All three accept the
 colouring.
 
-Times are for one processor core. The file \texttt{verify/CHECKS.md} in the
+The times in Table~\ref{tab:checkers} are for one processor core, with
+GCC~14.2.0 and Python~3.12.3 for the first six programs and Python~3.8.10
+and igraph~0.11.8 for the notebook. The file \texttt{verify/CHECKS.md} in the
 repository gives the commands, the full output and the versions of the
 programs, and the check of the colouring of~\cite{Rus}.
 
