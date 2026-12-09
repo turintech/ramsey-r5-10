@@ -1,0 +1,24 @@
+sha256            2b258cc8976d10b72fa89a22943cc6b66549429dbb6b8aa1e5742c1e62a1a312
+vertices          149
+red edges         4281
+blue edges        6745
+red degrees       55..60
+blue degrees      88..93
+red degree counts 55:1 56:27 57:54 58:44 59:15 60:8
+red K_4           42565   (K_5 exists: False)   example [0, 1, 8, 9]
+blue K_9          314250   (K_10 exists: False)   example [0, 2, 4, 21, 23, 40, 42, 77, 80]
+refinement        classes per round: 6 148 149 -> automorphism group is trivial
+cyclic structure  67 of 74 distance classes are monochromatic; 29 classes are mostly red, 45 mostly blue
+                  262 pairs differ from the majority colour of their class:
+                    distance  6 (mostly blue): 49 pairs
+                    distance 11 (mostly red): 46 pairs
+                    distance 20 (mostly red): 2 pairs
+                    distance 27 (mostly red): 52 pairs
+                    distance 32 (mostly blue): 41 pairs
+                    distance 41 (mostly red): 51 pairs
+                    distance 44 (mostly blue): 21 pairs
+circulant C       red distances (29): 1 7 8 9 11 12 13 15 18 20 22 25 27 30 33 34 41 43 46 47 48 51 55 58 61 62 64 65 67
+                  our colouring differs from C in 262 pairs
+                  of these, 111 are red here and blue in C, and 151 are blue here and red in C
+                  C has 149 red K_5; blue K_10 in C: none
+RESULT            PASS

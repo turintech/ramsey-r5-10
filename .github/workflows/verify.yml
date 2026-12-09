@@ -1,0 +1,34 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: Checker self-test
+        run: make selftest
+      - name: Verify the colouring with the three checkers
+        run: make verify
+      - name: Numbers in the paper match the saved output
+        run: make check-properties
+      - name: Copies under docs/ match the originals
+        run: |
+          cmp graph/r5-10.txt docs/files/r5-10.txt
+          cmp graph/r5-10.g6 docs/files/r5-10.g6
+          cmp graph/SHA256SUMS docs/files/SHA256SUMS
+          cmp verify/verify_ramsey.py docs/files/verify_ramsey.py
+          cmp verify/verify.c docs/files/verify.c
+          cmp verify/enumerate.c docs/files/enumerate.c
+          cmp timestamp/manifest-20261204.freetsa.tsr docs/proofs/manifest-20261204.freetsa.tsr
+          cmp timestamp/manifest-20261204.txt.ots docs/proofs/manifest-20261204.txt.ots
+          cmp timestamp/r5-10.txt.ots docs/proofs/r5-10.txt.ots
+          cmp timestamp/r5-10.txt.digicert.tsr docs/proofs/r5-10.txt.digicert.tsr
+          cmp timestamp/freetsa-cacert.pem docs/proofs/freetsa-cacert.pem
+          cmp timestamp/freetsa-tsa.crt docs/proofs/freetsa-tsa.crt
+          cmp paper/adjacency.png docs/adjacency.png

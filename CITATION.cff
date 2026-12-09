@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this colouring, please cite the paper."
+title: "R(5,10) ≥ 150"
+authors:
+  - family-names: Kanthan
+    given-names: Leslie
+    affiliation: TurinTech AI
+  - family-names: Basios
+    given-names: Mike
+    affiliation: TurinTech AI
+  - family-names: Lavender
+    given-names: Greg
+    affiliation: University of Cambridge
+  - family-names: Ledbetter
+    given-names: Carl
+    affiliation: SimpleRose
+date-released: 2026-12-09
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+repository-code: "https://github.com/turintech/ramsey-r5-10"
+preferred-citation:
+  type: unpublished
+  title: "R(5,10) ≥ 150"
+  authors:
+    - family-names: Kanthan
+      given-names: Leslie
+    - family-names: Basios
+      given-names: Mike
+    - family-names: Lavender
+      given-names: Greg
+    - family-names: Ledbetter
+      given-names: Carl
+  year: 2026
+  notes: "Preprint"

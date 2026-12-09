@@ -1,0 +1,12 @@
+# Keep the files whose checksums are published byte for byte on every platform.
+graph/*        -text
+docs/files/*   -text
+docs/proofs/*  -text
+timestamp/*.tsr -text
+timestamp/*.ots -text
+timestamp/*.pem -text
+timestamp/*.crt -text
+tools/expected-properties.txt -text
+*.png binary
+*.pdf binary
+*.woff2 binary

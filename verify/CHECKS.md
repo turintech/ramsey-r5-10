@@ -1,0 +1,139 @@
+# Checks run on the colouring
+
+Seven programs were run on the colouring on 9 December 2026. Four are in this repository. Three were written by other people, with no involvement from the authors of this colouring, and are not copied here. All seven agree: there is no red K5 and no blue K10.
+
+| # | Program | Written by | Language | Method | Reads | Result | Time |
+|---|---|---|---|---|---|---|---|
+| 1 | `verify/verify_ramsey.py` | authors | Python | branch and bound with a colouring bound | graph6 or text | PASS | 0.47 s |
+| 2 | `verify/verify.c` | authors | C | branch and bound with a colouring bound | graph6 | GOOD | 0.02 s |
+| 3 | `verify/enumerate.c` | authors | C | lists every clique, no pruning | text | PASS | 0.20 s |
+| 4 | `tools/properties.py` | authors | Python | lists every red K4 and blue K9, checks none extends | text | PASS | 7 s |
+| 5 | `checkers/check.c` | J. A. Liu | C | clique search on bitsets | graph6 | VALID | 0.06 s |
+| 6 | `checkers/check_kj.py` with `kcheck.c` | J. A. Liu | Python and C | clique search, optionally in parts | graph6 | VALID | 0.05 s |
+| 7 | `verify_bounds.ipynb` | Google Research | Python with igraph | igraph's clique enumeration | 0/1 matrix | PASSED | 0.19 s |
+
+Programs 1 to 6 ran on one core of an AMD Ryzen 9 9950X with cc 14.2.0 and Python 3.12.3. Program 7 ran on one core of an AMD Ryzen 9 5900X with Python 3.8.10 and igraph 0.11.8.
+
+Programs 1 and 2 use the same idea in two languages. Program 3 uses no bounding at all, so a mistake in the bounding logic of 1 and 2 would not affect it. Programs 5 to 7 share no code with ours.
+
+## Output of each program
+
+### 1. `verify/verify_ramsey.py`
+
+```sh
+python3 verify/verify_ramsey.py graph/r5-10.g6 5 10
+```
+
+```text
+file    graph/r5-10.g6
+sha256  d566b5e9483fdc602e3b27f2de27d81324fdd7f25849c554dfad55cfae5974e8 (matches SHA256SUMS)
+graph   n = 149 vertices, 4281 red edges
+red K5 (clique)              none
+blue K10 (independent set)   none
+PASS: no red K5, no blue K10, so R(5,10) >= 150
+time    0.47 s
+```
+
+The same command on `graph/r5-10.txt` gives the same PASS line.
+
+### 2. `verify/verify.c`
+
+```sh
+cc -O2 -o verify/verify verify/verify.c
+./verify/verify 5 10 graph/r5-10.g6
+```
+
+```text
+graph/r5-10.g6: n=149 red_edges=4281 red_K5=no blue_K10=no -> GOOD
+```
+
+### 3. `verify/enumerate.c`
+
+```sh
+cc -O2 -o verify/enumerate verify/enumerate.c
+./verify/enumerate graph/r5-10.txt
+```
+
+```text
+vertices 149, red edges 4281, blue edges 6745
+red cliques by size: K1=149 K2=4281 K3=28826 K4=42565 K5=0
+blue cliques by size: K1=149 K2=6745 K3=123947 K4=1044301 K5=4292959 K6=8779799 K7=8625242 K8=3499249 K9=314250 K10=0
+RESULT: red K5 none, blue K10 none -> PASS
+```
+
+### 4. `tools/properties.py`
+
+```sh
+python3 tools/properties.py graph/r5-10.txt
+```
+
+The full output is saved in `tools/expected-properties.txt`. The lines on cliques are
+
+```text
+red K_4           42565   (K_5 exists: False)   example [0, 1, 8, 9]
+blue K_9          314250   (K_10 exists: False)   example [0, 2, 4, 21, 23, 40, 42, 77, 80]
+RESULT            PASS
+```
+
+### 5 and 6. J. A. Liu's checkers
+
+Repository <https://github.com/jamesal1/ramsey_records>, commit `ecaaf5d073579d0608ce933a9a4d88c73d5528a6`, folder `checkers`. Run from a checkout of that repository, with `r5-10.g6` copied into it.
+
+```sh
+cc -O2 -o check checkers/check.c
+./check r5-10.g6 K5 K10
+```
+
+```text
+checker: check.c (bitset clique search; J_s via (s-2)-clique with 2 common neighbours)
+file: r5-10.g6
+vertices: 149
+edges: 4281
+G contains K5: no
+complement contains K10: no
+result: VALID
+proves: R(K5, K10) >= 150
+```
+
+```sh
+mkdir -p build
+cc -O3 -o build/kcheck checkers/kcheck.c
+python3 checkers/check_kj.py r5-10.g6 K5 K10 --jobs 1
+```
+
+```text
+checker: check_kj.py (kcheck.c / jcheck.c)
+graph: r5-10.g6, n=149, 4281 edges; G must avoid K5, the complement K10
+mode: plain kcheck.c in 1 parts
+n=149 part 0/1: no K5 in the graph, no K10 in the complement
+result: VALID
+```
+
+### 7. Google Research's verification notebook
+
+Repository <https://github.com/google-research/google-research>, commit `0d94f8c4d92678ce5f7a0eacae725f79174cfb03`, file `ramsey_number_bounds/improved_bounds/verify_bounds.ipynb`. The notebook checks every file in its folder whose name has the form `R(r, s) >= n.txt` and holds a 0/1 adjacency matrix in square brackets. We wrote the red graph in that format under the name `R(5, 10) >= 150.txt` and ran the notebook's code cell unchanged, with igraph installed.
+
+To write the file from this repository:
+
+```sh
+python3 - <<'PY'
+rows = [l for l in open("graph/r5-10.txt").read().split("\n")[1:] if l]
+with open("R(5, 10) >= 150.txt", "w") as f:
+    f.write("[" + "\n ".join("[" + " ".join("1" if c == "1" else "0" for c in r) + "]" for r in rows) + "]\n")
+PY
+```
+
+Output of the notebook's code:
+
+```text
+--- Verifying R(5, 10) >= 150.txt ---
+  Claim: R(5, 10) >= 150
+  Expected number of vertices: 149
+  OK: Graph has 149 vertices
+  OK: No 5-cliques found
+  OK: No independent set of size 10 found
+  PASSED ✓
+
+==================================================
+ALL CLAIMS VERIFIED SUCCESSFULLY ✓
+```
