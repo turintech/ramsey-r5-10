@@ -2,18 +2,20 @@ R(5,10) >= 150: a colouring of K149, checkers and paper
 Copyright 2026 Leslie Kanthan, Mike Basios, Greg Lavender and Carl Ledbetter
 
 Code is licensed under the Apache License, Version 2.0 (file LICENSE):
-  verify/, tools/, Makefile, .github/, docs/index.html, docs/assets/*.js,
-  docs/assets/style.css, and the copies of the checkers under docs/files/.
+  verify/*.py, verify/*.c, tools/*.py, Makefile, .github/, docs/index.html,
+  docs/assets/*.js, docs/assets/style.css, and the copies of the checkers
+  under docs/files/.
 
 The colouring and the paper are licensed under the Creative Commons
 Attribution 4.0 International licence (file LICENSE-CC-BY-4.0):
   graph/, paper/, docs/adjacency.png, tools/expected-properties.txt,
-  and the copies of the graph files under docs/files/.
+  the copies of the graph files under docs/files/, and the documentation:
+  README.md, CITATION.cff, verify/CHECKS.md and timestamp/README.md.
 If you use the colouring, please cite the paper (see CITATION.cff).
 
 Not covered by either licence:
   docs/assets/archivo-latin.woff2 is the Archivo font, under the SIL Open
   Font License 1.1 (docs/assets/archivo-license.txt).
   docs/assets/turintech.svg is the logo of TurinTech AI and stays its property.
-  timestamp/ and docs/proofs/ hold timestamp tokens and the certificates of
-  the timestamp service, which belong to their issuers.
+  The timestamp tokens, receipts and certificates in timestamp/ and
+  docs/proofs/ belong to their issuers.

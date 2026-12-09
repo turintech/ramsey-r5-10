@@ -15,7 +15,7 @@ jobs:
         run: make selftest
       - name: Verify the colouring with the three checkers
         run: make verify
-      - name: Numbers in the paper match the saved output
+      - name: Computed properties match the saved output
         run: make check-properties
       - name: Copies under docs/ match the originals
         run: |

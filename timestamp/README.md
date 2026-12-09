@@ -4,7 +4,7 @@ These files give evidence of when the colouring existed. There are two sets.
 
 ## 9 December 2026: timestamps of the colouring file itself
 
-Both of these are made directly from `graph/r5-10.txt`, whose SHA-256 is `2b258cc8976d10b72fa89a22943cc6b66549429dbb6b8aa1e5742c1e62a1a312`, so you can check them from this repository alone.
+Both of these are made directly from `graph/r5-10.txt`, whose SHA-256 is `2b258cc8976d10b72fa89a22943cc6b66549429dbb6b8aa1e5742c1e62a1a312`, so you can check them against that file. The DigiCert check relies on your system's list of trusted certificate authorities, and a full OpenTimestamps check needs Bitcoin block data you trust.
 
 **DigiCert signed timestamp (RFC 3161), 2026-12-09 12:04:07 UTC.** File `r5-10.txt.digicert.tsr`. Run this in this folder. A valid token prints `Verification: OK`. The `-CAfile` path is the system certificate store on Debian and Ubuntu; use your system's own on other platforms.
 

@@ -43,8 +43,7 @@ red and blue with no red $K_5$ and no blue $K_{10}$. This shows that
 $R(5,10)\ge 150$ and improves the bound $R(5,10)\ge 149$ of Exoo and
 Tatarevic from 2015. The colouring was found by a computer search that
 started from their colouring of $K_{148}$. It is listed in full. Seven programs, three of them
-written by others, confirm it, and each of the checkers runs in about a
-second or less.
+written by others, confirm it; the slowest takes seven seconds.
 \end{abstract}
 
 \maketitle
@@ -60,7 +59,8 @@ For $R(5,10)$ the survey lists the lower bound $149$, due to Exoo and
 Tatarevic~\cite{ExT}, who gave a colouring of $K_{148}$ in 2015. A number of
 other lower bounds have been raised recently, by computer search~\cite{NRT,Cre}
 and by explicit constructions~\cite{Yu}, but the bound for $R(5,10)$ stayed at
-$149$ for eleven years. We raise it by one.
+$149$ for eleven years. This note gives a colouring of $K_{149}$, which
+raises it to $150$.
 
 \begin{theorem}\label{thm:main}
 There is a colouring of the edges of $K_{149}$ in red and blue with no red
@@ -81,8 +81,11 @@ While this note was being prepared, A.~Russell independently posted a
 colouring of $K_{149}$ with no red $K_5$ and no blue $K_{10}$~\cite{Rus},
 dated 8 December 2026. It is a different colouring from ours: it has $4324$
 red edges, and ours has $4281$. Our checkers confirm it. The colouring in
-this note was found on 4 December 2026, and the repository holds timestamps
-of that date.
+this note was found on 4 December 2026. The repository holds timestamps of
+that date for a manifest that records the SHA-256 digest of the colouring
+file; the manifest also lists unpublished files and is available from the
+authors on request. The colouring file itself was timestamped on 9 December
+2026.
 
 The colouring is given in Appendix~\ref{app:matrix} and as a file in the
 repository \repo, together with the programs used to check it.
@@ -149,8 +152,8 @@ that distance have in our colouring. Our colouring differs from $C$ in $262$
 pairs.
 
 Exoo and Tatarevic obtained their colouring of $K_{148}$ from a circulant
-colouring of $K_{149}$ with $149$ monochromatic $K_5$ and no monochromatic
-$K_{10}$, by local search and the deletion of one
+colouring of $K_{149}$ with $149$ copies of $K_5$ in the first colour and no
+$K_{10}$ in the second, by local search and the deletion of one
 vertex~\cite[Section~3.3.1]{ExT}. The colouring $C$ has exactly $149$ red
 $K_5$ and no blue $K_{10}$, and their colouring is close to it. Their data
 file \texttt{g510.148} has $148$ rows of $148$ characters, where \texttt{0}
@@ -216,9 +219,9 @@ of~\cite{NRT} in its repository~\cite{GR}; we ran its code unchanged on our
 colouring, written in that repository's file format. All three accept the
 colouring.
 
-Times are for one processor core. The repository gives the exact command,
-the full output and the version of every program in the file
-\texttt{verify/CHECKS.md}.
+Times are for one processor core. The file \texttt{verify/CHECKS.md} in the
+repository gives the commands, the full output and the versions of the
+programs, and the check of the colouring of~\cite{Rus}.
 
 The colouring file \texttt{r5-10.txt} has a header line followed by $149$
 rows of $149$ characters. Character $j$ of row $i$ is \texttt{1} if the edge
@@ -261,7 +264,7 @@ Electron. J. Combin. \textbf{22} (2015), no.~3, Paper P3.11.
 \bibitem{GR}
 Google Research,
 \emph{ramsey\_number\_bounds}, software repository, 2026.
-\url{https://github.com/google-research/google-research/tree/master/ramsey_number_bounds}
+\url{https://github.com/google-research/google-research/tree/0d94f8c4d92678ce5f7a0eacae725f79174cfb03/ramsey_number_bounds}
 
 \bibitem{Liu}
 J.~A.~Liu,
@@ -287,7 +290,8 @@ Electron. J. Combin., Dynamic Survey DS1, revision~18, 24 April 2026.
 \bibitem{Rus}
 A.~Russell,
 \emph{Lower bounds for classical Ramsey numbers},
-GitHub repository, 8 December 2026.
+GitHub repository, file \texttt{R5\_10\_K149.g6}, commit \texttt{0290c21e},
+8 December 2026.
 \url{https://github.com/AlexxRussell/ramsey-lower-bounds}
 
 \bibitem{Yu}

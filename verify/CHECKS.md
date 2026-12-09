@@ -137,3 +137,19 @@ Output of the notebook's code:
 ==================================================
 ALL CLAIMS VERIFIED SUCCESSFULLY ✓
 ```
+
+## A. Russell's colouring
+
+A. Russell posted a different colouring of K149 on 8 December 2026: repository <https://github.com/AlexxRussell/ramsey-lower-bounds>, commit `0290c21ef1e17b917bb46c6715511ab840a4472d`, file `R5_10_K149.g6` (the red graph in graph6 format, as here). Its SHA-256 is `c745fdf3ba240dee0a0e70245a6d539d8922ddaaf6f1a536aa29aa378eab87ab`. Our two checkers accept it:
+
+```sh
+python3 verify/verify_ramsey.py R5_10_K149.g6 5 10
+./verify/verify 5 10 R5_10_K149.g6
+```
+
+```text
+PASS: no red K5, no blue K10, so R(5,10) >= 150
+R5_10_K149.g6: n=149 red_edges=4324 red_K5=no blue_K10=no -> GOOD
+```
+
+It has 4,324 red edges and the colouring in this repository has 4,281, so the two are not isomorphic.

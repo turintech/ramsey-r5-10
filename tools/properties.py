@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recompute every number quoted in the paper from the colouring file.
+"""Recompute the graph properties quoted in the paper from the colouring file.
 
 Usage:  python3 tools/properties.py graph/r5-10.txt [--write] [--compare FILE]
 
