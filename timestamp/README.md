@@ -33,6 +33,8 @@ openssl ts -verify \
   -in manifest-20261204.freetsa.tsr -CAfile freetsa-cacert.pem -untrusted freetsa-tsa.crt
 ```
 
+This command trusts the FreeTSA root certificate supplied here. To check the issuer independently, compare the fingerprint of that certificate with one obtained from FreeTSA directly.
+
 **OpenTimestamps receipt.** File `manifest-20261204.txt.ots`. It names four Bitcoin blocks. The earliest is block 978791, mined at 2026-12-04 20:39:26 UTC. The others are 978798, 978828 and 978834.
 
 ```sh

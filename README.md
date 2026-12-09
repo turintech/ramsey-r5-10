@@ -53,7 +53,7 @@ Seven programs have been run on the colouring, and all agree. Four are in this r
 | `check_kj.py` with `kcheck.c` | J. A. Liu | clique search, Python and C | VALID |
 | `verify_bounds.ipynb` | Google Research | igraph clique enumeration | PASSED |
 
-[verify/CHECKS.md](verify/CHECKS.md) has the exact command, the full output and the run time of each one, and the commits of the third-party code.
+[verify/CHECKS.md](verify/CHECKS.md) has the commands, the full output and the run time of each one, and the commits of the third-party code.
 
 ## The graph
 
@@ -83,7 +83,7 @@ Seven programs have been run on the colouring, and all agree. Four are in this r
 | `verify/verify.c` | C checker, written separately. |
 | `verify/enumerate.c` | A second C program that lists every clique, with no pruning. |
 | `verify/CHECKS.md` | Every check that was run, with commands, output and timings, and the check of A. Russell's colouring. |
-| `tools/properties.py` | Computes the numbers in the paper from the colouring and regenerates the appendix and figure. |
+| `tools/properties.py` | Computes the graph properties in Table 1 and Remark 1 of the paper from the colouring and regenerates the appendix and figure. |
 | `tools/expected-properties.txt` | The saved output of that script, used by `make check-properties`. |
 | `paper/` | The paper: LaTeX source and PDF. |
 | `docs/` | A page that draws the graph and runs the check in the browser. |

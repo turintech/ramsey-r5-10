@@ -32,4 +32,4 @@ paper:
 
 clean:
 	rm -f verify/verify verify/enumerate
-	@command -v latexmk >/dev/null && cd paper && latexmk -c r510.tex || true
+	@if command -v latexmk >/dev/null; then cd paper && latexmk -c r510.tex; fi

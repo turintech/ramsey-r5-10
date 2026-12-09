@@ -12,7 +12,7 @@ Seven programs were run on the colouring on 9 December 2026. Four are in this re
 | 6 | `checkers/check_kj.py` with `kcheck.c` | J. A. Liu | Python and C | clique search, optionally in parts | graph6 | VALID | 0.05 s |
 | 7 | `verify_bounds.ipynb` | Google Research | Python with igraph | igraph's clique enumeration | 0/1 matrix | PASSED | 0.19 s |
 
-Programs 1 to 6 ran on one core of an AMD Ryzen 9 9950X with cc 14.2.0 and Python 3.12.3. Program 7 ran on one core of an AMD Ryzen 9 5900X with Python 3.8.10 and igraph 0.11.8.
+Programs 1 to 6 ran on one core of an AMD Ryzen 9 9950X with GCC 14.2.0 and Python 3.12.3. Program 7 ran on one core of an AMD Ryzen 9 5900X with Python 3.8.10 and igraph 0.11.8.
 
 Programs 1 and 2 use the same idea in two languages. Program 3 uses no bounding at all, so a mistake in the bounding logic of 1 and 2 would not affect it. Programs 5 to 7 share no code with ours.
 
@@ -122,6 +122,8 @@ with open("R(5, 10) >= 150.txt", "w") as f:
     f.write("[" + "\n ".join("[" + " ".join("1" if c == "1" else "0" for c in r) + "]" for r in rows) + "]\n")
 PY
 ```
+
+Copy the pinned `verify_bounds.ipynb` next to `R(5, 10) >= 150.txt` in an otherwise empty folder. With igraph installed, open the notebook with that folder as its working directory and run its last code cell.
 
 Output of the notebook's code:
 
