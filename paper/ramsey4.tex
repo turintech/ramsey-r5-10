@@ -1,0 +1,406 @@
+\pdfoutput=1
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{glyphtounicode}
+\pdfgentounicode=1
+% Real space characters between words, so that copying and text extraction keep the spaces.
+\pdfinterwordspaceon
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,graphicx,booktabs,multicol}
+\usepackage[hidelinks,pdftitle={Lower bounds for four classical Ramsey numbers},pdfauthor={Leslie Kanthan, Mike Basios, Greg Lavender, Carl Ledbetter}]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\repo}{\url{https://github.com/turintech/ramsey-r5-10}}
+
+% Older versions of amsart do not know the 2020 classification.
+\makeatletter
+\@namedef{subjclassname@2020}{\textup{2020} Mathematics Subject Classification}
+\makeatother
+
+\title{Lower bounds for four classical Ramsey numbers}
+
+\author{Leslie Kanthan}
+\author{Mike Basios}
+\address[L.~Kanthan and M.~Basios]{TurinTech AI, London, United Kingdom}
+
+\author{Greg Lavender}
+\address[G.~Lavender]{University of Cambridge, Cambridge, United Kingdom}
+
+\author{Carl Ledbetter}
+\address[C.~Ledbetter]{SimpleRose, St.~Louis, Missouri, United States}
+
+\subjclass[2020]{05C55, 05D10}
+\keywords{Ramsey numbers, lower bounds, edge colourings}
+\date{19 December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We give colourings of the edges of complete graphs in red and blue which show
+that $R(4,15)\ge 164$, $R(5,10)\ge 150$, $R(7,13)\ge 516$ and
+$R(10,12)\ge 862$. The bounds for $R(4,15)$ and $R(7,13)$ improve the
+previous bounds $163$ and $513$, both found by Google Research. The bound for
+$R(5,10)$ improves the bound $149$ of Exoo and Tatarevic from 2015; it was
+also obtained independently by A.~Russell. The bound for $R(10,12)$ improves
+the bound $859$ of Russell; it was also obtained independently by W.~Mitchell.
+The colourings were found by computer search. Each is checked by at least two
+independent programs, and all four are given as data files.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The Ramsey number $R(s,t)$ is the least $n$ such that every colouring of the
+edges of the complete graph $K_n$ in red and blue contains a red $K_s$ or a
+blue $K_t$. A colouring of $K_n$ with neither gives $R(s,t)\ge n+1$. The known
+values and bounds are collected in Radziszowski's dynamic survey~\cite{Rad}.
+Many lower bounds have been raised recently by computer
+search~\cite{Cre,GR,Liu,NRT,Rus} and by explicit constructions~\cite{Yu}, and
+the public tracker Leaps in Bounds~\cite{LiB} keeps the current values with
+their certificates.
+
+\begin{theorem}\label{thm:main}
+There are colourings of the edges of $K_{163}$, $K_{149}$, $K_{515}$ and
+$K_{861}$ in red and blue with, respectively, no red $K_4$ and no blue
+$K_{15}$, no red $K_5$ and no blue $K_{10}$, no red $K_7$ and no blue
+$K_{13}$, and no red $K_{10}$ and no blue $K_{12}$. Hence
+\[
+R(4,15)\ge 164,\quad R(5,10)\ge 150,\quad R(7,13)\ge 516,\quad
+R(10,12)\ge 862.
+\]
+\end{theorem}
+
+Table~\ref{tab:summary} lists the previous bounds and the dates.
+
+\begin{table}[ht]
+\centering
+\caption{The four bounds. ``Found'' is the date of our search result.
+``Posted'' is the date the colouring became public, as a certificate on
+Leaps in Bounds~\cite{LiB} or in the repository \repo.}\label{tab:summary}
+\small
+\begin{tabular}{lllll}
+\toprule
+Number & Previous bound & New bound & Found & Posted \\
+\midrule
+$R(4,15)$ & $163$~\cite{GR} & $164$ & 11 Dec 2026 & 13 Dec 2026 \\
+$R(5,10)$ & $149$~\cite{ExT} & $150$ & 4 Dec 2026 & 9 Dec 2026 \\
+$R(7,13)$ & $513$~\cite{GR} & $516$ & 6 Dec 2026 & 13 Dec 2026 \\
+$R(10,12)$ & $859$~\cite{Rus} & $862$ & 4 Dec 2026 & 13 Dec 2026 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two of the bounds were also found by others, independently of this work.
+A.~Russell posted a colouring of $K_{149}$ with no red $K_5$ and no blue
+$K_{10}$ on 8 December 2026~\cite[file \texttt{R5\_10\_K149.g6}, commit \texttt{0290c21e}]{Rus}, before ours became public on 9 December. It is a
+different colouring from ours: it has $4324$ red edges, and ours has $4281$.
+Our colouring was found on 4 December 2026; the repository \repo{} holds an RFC~3161
+timestamp token (FreeTSA) and an OpenTimestamps receipt anchored in Bitcoin,
+both of that date, for a manifest that records the SHA-256 digest of the
+colouring file. The manifest also lists unpublished files and is available
+from the authors on request; the colouring file itself was timestamped on
+9 December 2026. W.~Mitchell posted a different colouring of $K_{861}$ with no
+red $K_{10}$ and no blue $K_{12}$, with $170\,184$ red edges and a Lean~4
+proof, on 16 December 2026~\cite{Mit}, three days after ours appeared on
+Leaps in Bounds.
+
+The colourings were found by computer search, using a combination of
+Artemis, the optimisation platform of TurinTech AI, and the optimisation
+technology of SimpleRose. Artemis uses large language models together with
+evolutionary search to generate and test candidate programs, and generative
+AI tools were also used in preparing this note. The authors are responsible
+for the results and for the text. This note records the colourings and their
+verification. The verification, described in
+Section~\ref{sec:verification}, is the proof of Theorem~\ref{thm:main}.
+
+All four colourings are included as ancillary files of this paper and are
+described in Section~\ref{sec:files}. The colouring of $K_{149}$ is also
+listed in full in Appendix~\ref{app:matrix}.
+
+\section{The colourings}\label{sec:colouring}
+
+In each colouring the vertices are labelled $0,1,\dots,n-1$ in the order of
+the data file. Table~\ref{tab:props} gives the basic properties. The red
+clique of size $s-1$ and the blue clique of size $t-1$ listed below for each
+colouring show that its red and blue clique numbers are exactly $s-1$ and
+$t-1$.
+
+\begin{table}[ht]
+\centering
+\caption{Properties of the four colourings.}\label{tab:props}
+\small
+\begin{tabular}{lrrrll}
+\toprule
+Bound & $n$ & Red edges & Blue edges & Red degrees & Blue degrees \\
+\midrule
+$R(4,15)\ge 164$ & $163$ & $3856$ & $9347$ & $31$ to $52$ & $110$ to $131$ \\
+$R(5,10)\ge 150$ & $149$ & $4281$ & $6745$ & $55$ to $60$ & $88$ to $93$ \\
+$R(7,13)\ge 516$ & $515$ & $45\,109$ & $87\,246$ & $154$ to $242$ & $272$ to $360$ \\
+$R(10,12)\ge 862$ & $861$ & $170\,213$ & $200\,017$ & $49$ to $438$ & $422$ to $811$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Examples of cliques of the largest possible size in each colour:
+\begin{itemize}
+\item $K_{163}$: red $K_3$ $\{44,\allowbreak 77,\allowbreak 133\}$; blue $K_{14}$
+$\{1,\allowbreak 8,\allowbreak 10,\allowbreak 32,\allowbreak 36,\allowbreak 40,\allowbreak 62,\allowbreak 64,\allowbreak 86,\allowbreak 88,\allowbreak 93,\allowbreak 98,\allowbreak 100,\allowbreak 115\}$.
+\item $K_{149}$: red $K_4$ $\{0,\allowbreak 1,\allowbreak 8,\allowbreak 9\}$; blue $K_9$
+$\{0,\allowbreak 2,\allowbreak 4,\allowbreak 21,\allowbreak 23,\allowbreak 40,\allowbreak 42,\allowbreak 77,\allowbreak 80\}$.
+\item $K_{515}$: red $K_6$ $\{40,\allowbreak 54,\allowbreak 415,\allowbreak 439,\allowbreak 443,\allowbreak 447\}$; blue $K_{12}$
+$\{27,\allowbreak 69,\allowbreak 84,\allowbreak 122,\allowbreak 150,\allowbreak 181,\allowbreak 272,\allowbreak 293,\allowbreak 298,\allowbreak 355,\allowbreak 384,\allowbreak 405\}$.
+\item $K_{861}$: red $K_9$ $\{38,\allowbreak 47,\allowbreak 99,\allowbreak 278,\allowbreak 336,\allowbreak 546,\allowbreak 571,\allowbreak 840,\allowbreak 854\}$; blue
+$K_{11}$ $\{176,\allowbreak 292,\allowbreak 299,\allowbreak 544,\allowbreak 546,\allowbreak 632,\allowbreak 669,\allowbreak 744,\allowbreak 766,\allowbreak 811,\allowbreak 816\}$.
+\end{itemize}
+
+For the colouring of $K_{163}$, a complete enumeration without pruning finds
+$14\,486$ red triangles and $77\,798$ blue $K_{14}$, and no red $K_4$ or blue
+$K_{15}$.
+
+\subsection{\texorpdfstring{The colouring of $K_{149}$}{The colouring of K149}}
+
+This colouring has $42\,565$ red $K_4$ and $314\,250$ blue $K_9$. The red
+degree sequence consists of one vertex of degree $55$, $27$ of degree $56$,
+$54$ of degree $57$, $44$ of degree $58$, $15$ of degree $59$ and $8$ of
+degree $60$. The colouring has no colour-preserving automorphism other than the
+identity. To see this, start with the partition of the vertices by red
+degree and refine it repeatedly: two vertices stay in the same class only if
+they have the same number of red neighbours in every class. The partition has
+$6$ classes at the start, $148$ after one round and $149$ after two. A
+colour-preserving permutation of the vertices maps each class to itself at
+every round, so the only one is the identity.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.72\textwidth]{adjacency.png}
+\caption{Adjacency matrix of the colouring of $K_{149}$. Row and column $i$
+correspond to vertex $i$. Light red and light blue cells are red and blue
+edges that have the same colour in the circulant colouring $C$ of
+Remark~\ref{rem:cyclic}. The dark cells mark the $262$ pairs on which the two
+colourings differ: $111$ are red here (dark red) and $151$ are blue here (dark
+blue).}\label{fig:matrix}
+\end{figure}
+
+\begin{remark}\label{rem:cyclic}
+In the labelling used here the colouring of $K_{149}$ is close to a circulant
+one. Call $\min(|i-j|,149-|i-j|)$ the distance of the pair $\{i,j\}$. For
+$67$ of the $74$ distances, all $149$ pairs at that distance have the same
+colour. The pairs at the remaining distances $6$, $11$, $20$, $27$, $32$,
+$41$ and $44$ are of both colours. Let $C$ be the circulant colouring of
+$K_{149}$ in which a pair is red exactly when its distance is one of the $29$
+numbers $1$, $7$, $8$, $9$, $11$, $12$, $13$, $15$, $18$, $20$, $22$, $25$,
+$27$, $30$, $33$, $34$, $41$, $43$, $46$, $47$, $48$, $51$, $55$, $58$, $61$,
+$62$, $64$, $65$ and $67$. At every distance, $C$ has the colour that most
+pairs at that distance have in our colouring. Our colouring differs from $C$
+in $262$ pairs (Figure~\ref{fig:matrix}).
+
+Exoo and Tatarevic obtained their colouring of $K_{148}$ from a circulant
+colouring of $K_{149}$ with $149$ copies of $K_5$ in the first colour and no
+$K_{10}$ in the second, by local search and the deletion of one
+vertex~\cite[Section~3.3.1]{ExT}. The colouring $C$ has exactly $149$ red
+$K_5$ and no blue $K_{10}$, and their colouring is close to it. Their data
+file \texttt{g510.148} has $148$ rows of $148$ characters, where \texttt{0}
+is the colour without $K_5$, which we call red, and \texttt{1} is the colour
+without $K_{10}$. Number their vertices $0,\dots,147$ in the order of the
+file and relabel vertex $i\ge 88$ as $i+1$. Their colouring then differs from
+$C$ with vertex $88$ deleted in $289$ of the $10\,878$ pairs.
+
+To compare the two colourings directly, relabel each vertex $v$ of ours as
+$(34-v) \bmod 149$ and delete the vertex with new label $88$, which is our
+vertex $95$. The resulting colouring of $K_{148}$ and the colouring of Exoo
+and Tatarevic, relabelled as above, differ in $176$ of the $10\,878$ pairs.
+\end{remark}
+
+\section{Verification}\label{sec:verification}
+
+Theorem~\ref{thm:main} is proved by checking that each colouring has no red
+$K_s$ and no blue $K_t$ for its pair $(s,t)$. Each of these is a finite
+computation. Table~\ref{tab:checkers} lists the programs we ran. In every
+case at least two programs that share no code searched both colours in full
+and found no forbidden clique.
+
+\begin{table}[ht]
+\centering
+\caption{Programs run on the colourings. Every run reports no red $K_s$ and
+no blue $K_t$. Times are wall-clock times. For $K_{163}$ and $K_{149}$ they
+are for one core of an AMD Ryzen~9 9950X, except where noted; for $K_{515}$
+and $K_{861}$ they are for $64$ threads of an AMD EPYC~7V13, and the two
+times are for the red and the blue search.}\label{tab:checkers}
+\small
+\begin{tabular}{llll}
+\toprule
+Colouring & Program & Written by & Time \\
+\midrule
+$K_{163}$ & \texttt{verify.c} & authors & $0.4$ s \\
+ & \texttt{verify\_ramsey.py} & authors & $5.9$ s \\
+ & \texttt{enumerate.c} (no pruning) & authors & $21$ s \\
+ & \texttt{checker\_bb.cpp}, $4$ threads & A.~Russell~\cite{RusC} & $0.04$ s \\
+\midrule
+$K_{149}$ & \texttt{verify.c} & authors & $0.02$ s \\
+ & \texttt{verify\_ramsey.py} & authors & $0.5$ s \\
+ & \texttt{enumerate.c} (no pruning) & authors & $0.2$ s \\
+ & \texttt{properties.py} & authors & $7$ s \\
+ & \texttt{check.c} & J.~A.~Liu~\cite{Liu} & $0.06$ s \\
+ & \texttt{check\_kj.py} with \texttt{kcheck.c} & J.~A.~Liu~\cite{Liu} & $0.05$ s \\
+ & \texttt{verify\_bounds.ipynb}, Ryzen~9 5900X & Google Research~\cite{GR} & $0.2$ s \\
+\midrule
+$K_{515}$ & \texttt{verify\_par.c} & authors & $<0.1$ s and $1533$ s \\
+ & \texttt{checker\_bb.cpp} & A.~Russell~\cite{RusC} & $0.02$ s and $1800$ s \\
+\midrule
+$K_{861}$ & \texttt{verify\_par.c} & authors & $3.1$ s and $521$ s \\
+ & \texttt{checker\_bb.cpp} & A.~Russell~\cite{RusC} & $2.9$ s and $779$ s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our programs are as follows. \texttt{verify\_ramsey.py} uses only the Python
+standard library and searches each colour for a clique of the forbidden size
+by branch and bound. \texttt{verify.c} was written separately; it reads the
+red graph in graph6 format~\cite{g6} and performs the same kind of search
+with bitsets. \texttt{verify\_par.c} is a parallel version of the same search
+for the two large colourings; it reads the colouring as a matrix in the text
+format of Section~\ref{sec:files}, which \texttt{g6\_to\_txt.py} in the
+repository writes from a graph6 file. \texttt{enumerate.c} uses no bounding at all:
+it lists every red clique of size at most $s$ and every blue clique of size
+at most $t$ in increasing vertex order and counts them by size.
+\texttt{properties.py} computes the properties of the colouring of $K_{149}$
+given in Section~\ref{sec:colouring}; along the way it counts every red $K_4$
+and blue $K_9$ and checks that none of them extends to a red $K_5$ or a blue
+$K_{10}$.
+
+The other programs share no code with ours. \texttt{checker\_bb.cpp} is the
+exact branch and bound checker of A.~Russell, at the commit cited, run in its
+exhaustive mode without symmetry assumptions. For $K_{515}$ its blue search
+visited $331\,840\,756\,290$ nodes and for $K_{861}$ its blue search visited
+$195\,488\,077\,862$ nodes. The two checkers of J.~A.~Liu and the notebook of
+Google Research were run unchanged on the colouring of $K_{149}$, after
+converting it to their input formats.
+
+The programs of the authors and all four colourings are in the repository
+\repo, with the commands, the program versions, the full output for $K_{149}$
+and the output of our three programs for $K_{163}$. For \texttt{verify\_par.c}
+the repository holds both the version used for the timed runs on $K_{515}$ and
+$K_{861}$, as \texttt{verify\_par-as-run.c}, and a later version that fixes
+an OpenMP data-sharing clause; the two give the same output and node counts on
+$K_{149}$ and $K_{163}$. We used GCC~14.2.0 and Python~3.12.3 for $K_{149}$
+and $K_{163}$ (Python~3.8.10 and igraph~0.11.8 for the notebook of Google
+Research), and GCC~12.4.0 for $K_{515}$ and $K_{861}$.
+
+\section{Data files}\label{sec:files}
+
+The ancillary files of this paper hold the four colourings. Each
+\texttt{.g6} file holds the red graph in graph6 format~\cite{g6}; an edge is
+red if it is an edge of this graph and blue otherwise. The file
+\texttt{r5-10.txt} holds the colouring of $K_{149}$ as a header line followed
+by $149$ rows of $149$ characters, where character $j$ of row $i$ is
+\texttt{1} if the edge $\{i,j\}$ is red, \texttt{2} if it is blue and
+\texttt{0} if $i=j$. The SHA-256 digests are:
+
+\medskip
+{\footnotesize
+\begin{tabular}{@{}ll@{}}
+\texttt{r4-15.g6} & \texttt{193c7fc184dd3e69aaceca44e2ccda03697448eb09a118ee2c423dcd7f819c5c} \\
+\texttt{r5-10.g6} & \texttt{d566b5e9483fdc602e3b27f2de27d81324fdd7f25849c554dfad55cfae5974e8} \\
+\texttt{r5-10.txt} & \texttt{2b258cc8976d10b72fa89a22943cc6b66549429dbb6b8aa1e5742c1e62a1a312} \\
+\texttt{r7-13.g6} & \texttt{ef8722cb8b549c0f8363db3ab242c6912f72befef8a01677d9a631afccd47b23} \\
+\texttt{r10-12.g6} & \texttt{dd6abc691f5940ae73a6b3bad25a19af53063700f7dd9896db997c25b849915c} \\
+\end{tabular}
+}
+\medskip
+
+{\sloppy The \texttt{.g6} files of $K_{163}$, $K_{515}$ and $K_{861}$ are identical to
+the certificates \texttt{ramsey-4-15-lower-164}, \texttt{ramsey-7-13-lower-516}
+and \texttt{ramsey-10-12-lower-862} on Leaps in Bounds~\cite{LiB}. The four colourings are also archived on
+Zenodo, \url{https://doi.org/10.5281/zenodo.25417645}.\par}
+
+\appendix
+\section{\texorpdfstring{The adjacency matrix of the colouring of $K_{149}$}{The adjacency matrix of the colouring of K149}}\label{app:matrix}
+
+Row $i$ below encodes the red neighbours of vertex $i$. Write the $38$
+hexadecimal digits as $152$ bits, most significant bit first, and number the
+bits $0,1,\dots,151$ from the left. For $j\le 148$, bit $j$ is $1$ if the edge
+$\{i,j\}$ is red and $0$ if it is blue or $j=i$. The last three bits are $0$.
+
+\medskip
+{\scriptsize
+\begin{multicols}{2}
+\noindent
+\input{adjacency.tex}
+\end{multicols}
+}
+
+\begin{thebibliography}{99}
+
+\bibitem{Cre}
+F.~Cremer,
+\emph{Lower bounds for Ramsey numbers: $R(6,8)\ge 135$ and $R(8,10)\ge 345$},
+preprint, 2026. arXiv:2610.12122.
+
+\bibitem{ExT}
+G.~Exoo and M.~Tatarevic,
+\emph{New lower bounds for 28 classical Ramsey numbers},
+Electron. J. Combin. \textbf{22} (2015), no.~3, Paper P3.11.
+\url{https://doi.org/10.37236/5254}, arXiv:1504.02403.
+
+\bibitem{GR}
+Google Research,
+\emph{ramsey\_number\_bounds}, software repository, 2026.
+\url{https://github.com/google-research/google-research/tree/0d94f8c4d92678ce5f7a0eacae725f79174cfb03/ramsey_number_bounds}
+
+\bibitem{LiB}
+\emph{Leaps in Bounds}, public tracker of bounds with certificates, Ramsey
+numbers section, accessed 19 December 2026.
+\url{https://leapsinbounds.org/}
+
+\bibitem{Liu}
+J.~A.~Liu,
+\emph{ramsey\_records}, software repository, commit \texttt{ecaaf5d0}, 2026.
+\url{https://github.com/jamesal1/ramsey_records}
+
+\bibitem{g6}
+B.~D.~McKay,
+\emph{Description of graph6, sparse6 and digraph6 encodings}.
+\url{https://users.cecs.anu.edu.au/~bdm/data/formats.txt}
+
+\bibitem{Mit}
+W.~Mitchell,
+\emph{Twin-partition gluing for classical Ramsey numbers: pure-kernel Lean~4
+proofs of $R(9,11)\ge 622$ and $R(10,12)\ge 862$}, Zenodo, 16 December 2026.
+\url{https://doi.org/10.5281/zenodo.25281523}
+
+\bibitem{NRT}
+A.~Nagda, P.~Raghavan and A.~Thakurta,
+\emph{Reinforced generation of combinatorial structures: Ramsey numbers},
+preprint, 2026. arXiv:2603.09172.
+
+\bibitem{Rad}
+S.~P.~Radziszowski,
+\emph{Small Ramsey numbers},
+Electron. J. Combin., Dynamic Survey DS1, revision~18, 24 April 2026.
+\url{https://doi.org/10.37236/21}
+
+\bibitem{Rus}
+A.~Russell,
+\emph{Lower bounds for classical Ramsey numbers},
+software repository, 2026.
+\url{https://github.com/AlexxRussell/ramsey-lower-bounds}
+
+\bibitem{RusC}
+A.~Russell,
+\emph{check/checker\_bb.cpp}, in \emph{Lower bounds for classical Ramsey numbers},
+software repository, commit \texttt{c4c84ccb}, 2026.
+\url{https://github.com/AlexxRussell/ramsey-lower-bounds}
+
+\bibitem{Yu}
+C.~Yu,
+\emph{Ramsey number $R(4,20)\ge 252$},
+preprint, 2026. arXiv:2608.18169.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-message: "If you use this colouring, please cite the paper."
-title: "R(5,10) ≥ 150"
+message: "If you use these colourings, please cite the paper."
+title: "Lower bounds for four classical Ramsey numbers"
 authors:
   - family-names: Kanthan
     given-names: Leslie
@@ -8,20 +8,25 @@ authors:
   - family-names: Basios
     given-names: Mike
     affiliation: TurinTech AI
+    orcid: "https://orcid.org/0000-0001-5064-0880"
   - family-names: Lavender
     given-names: Greg
     affiliation: University of Cambridge
   - family-names: Ledbetter
     given-names: Carl
     affiliation: SimpleRose
-date-released: 2026-12-09
+date-released: 2026-12-19
 license:
   - Apache-2.0
   - CC-BY-4.0
 repository-code: "https://github.com/turintech/ramsey-r5-10"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25417645
+    description: "Zenodo record of the four colourings: R(4,15) ≥ 164, R(5,10) ≥ 150, R(7,13) ≥ 516 and R(10,12) ≥ 862"
 preferred-citation:
   type: unpublished
-  title: "R(5,10) ≥ 150"
+  title: "Lower bounds for four classical Ramsey numbers"
   authors:
     - family-names: Kanthan
       given-names: Leslie
@@ -31,5 +36,6 @@ preferred-citation:
       given-names: Greg
     - family-names: Ledbetter
       given-names: Carl
+  date-published: 2026-12-19
   year: 2026
   notes: "Preprint"

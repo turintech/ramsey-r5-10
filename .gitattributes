@@ -7,6 +7,8 @@ timestamp/*.ots -text
 timestamp/*.pem -text
 timestamp/*.crt -text
 tools/expected-properties.txt -text
+verify/verify_par.c -text
+verify/verify_par-as-run.c -text
 *.png binary
 *.pdf binary
 *.woff2 binary
