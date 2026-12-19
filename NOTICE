@@ -1,4 +1,4 @@
-R(5,10) >= 150: a colouring of K149, checkers and paper
+R(5,10) >= 150 and three more Ramsey lower bounds: colourings, checkers and papers
 Copyright 2026 Leslie Kanthan, Mike Basios, Greg Lavender and Carl Ledbetter
 
 Code is licensed under the Apache License, Version 2.0 (file LICENSE):

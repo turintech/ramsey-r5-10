@@ -1,5 +1,7 @@
 /verify/verify
 /verify/enumerate
+/verify/verify_par
+/build/
 /verify/verify.exe
 __pycache__/
 *.aux

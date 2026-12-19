@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Checker self-test
         run: make selftest
-      - name: Verify the colouring with the three checkers
+      - name: Verify the K149 and K163 colourings with the three checkers
         run: make verify
       - name: Computed properties match the saved output
         run: make check-properties
@@ -21,6 +21,9 @@ jobs:
         run: |
           cmp graph/r5-10.txt docs/files/r5-10.txt
           cmp graph/r5-10.g6 docs/files/r5-10.g6
+          cmp graph/r4-15.g6 docs/files/r4-15.g6
+          cmp graph/r7-13.g6 docs/files/r7-13.g6
+          cmp graph/r10-12.g6 docs/files/r10-12.g6
           cmp graph/SHA256SUMS docs/files/SHA256SUMS
           cmp verify/verify_ramsey.py docs/files/verify_ramsey.py
           cmp verify/verify.c docs/files/verify.c
