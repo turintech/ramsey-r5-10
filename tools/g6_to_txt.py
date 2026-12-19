@@ -19,7 +19,9 @@ def decode(text):
         raise ValueError("not a graph6 file")
     if data[0] < 63:
         n, body = data[0], data[1:]
-    elif len(data) >= 4 and data[1] < 63:
+    elif len(data) < 4:
+        raise ValueError("truncated graph6 header")
+    elif data[1] < 63:
         n, body = (data[1] << 12) | (data[2] << 6) | data[3], data[4:]
     else:
         raise ValueError("graphs with more than 258047 vertices are not supported")

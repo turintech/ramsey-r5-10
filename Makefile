@@ -14,8 +14,9 @@ verify: verify/verify verify/enumerate build/r4-15.txt
 	./verify/enumerate build/r4-15.txt
 	cd graph && sha256sum -c SHA256SUMS
 
-# The K515 and K861 colourings, with verify_par on all cores. A long run:
-# the blue searches took 1533 s and 521 s on 64 threads of an AMD EPYC 7V13.
+# The K515 and K861 colourings, with verify_par on all cores. A long run: with
+# verify_par-as-run.c the blue searches took 1533 s and 521 s on 64 threads of
+# an AMD EPYC 7V13 (verify/CHECKS.md).
 verify-large: verify/verify_par build/r7-13.txt build/r10-12.txt
 	cd graph && sha256sum -c SHA256SUMS
 	./verify/verify_par 7 13 build/r7-13.txt

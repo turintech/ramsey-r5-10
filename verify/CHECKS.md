@@ -228,33 +228,68 @@ g++ -O3 -std=c++20 -pthread -o checker_bb check/checker_bb.cpp
 
 ## The colourings of K515 and K861: R(7,13) ≥ 516 and R(10,12) ≥ 862
 
-The files are `graph/r7-13.g6` and `graph/r10-12.g6`. Two programs that share no code searched both colours of each in full, and both report no red K7 and no blue K13 for K515, and no red K10 and no blue K12 for K861. The times below are those in Table 3 of the paper `paper/ramsey4.pdf`, on 64 threads of an AMD EPYC 7V13.
+The files are `graph/r7-13.g6` and `graph/r10-12.g6`. Two programs that share no code searched both colours of each in full, and both report no red K7 and no blue K13 for K515, and no red K10 and no blue K12 for K861. Both were run on 9 December 2026 on 64 threads of an AMD EPYC 7V13, built with GCC 12.4.0. The times below are those in Table 3 of the paper `paper/ramsey4.pdf`.
 
 | Colouring | Program | Written by | Red search | Blue search |
 |---|---|---|---|---|
-| K515 | `verify/verify_par.c` | authors | under 0.1 s | 1533 s |
+| K515 | `verify/verify_par-as-run.c` | authors | under 0.1 s | 1533 s |
 | K515 | `checker_bb.cpp` | A. Russell | 0.02 s | 1800 s |
-| K861 | `verify/verify_par.c` | authors | 3.1 s | 521 s |
+| K861 | `verify/verify_par-as-run.c` | authors | 3.1 s | 521 s |
 | K861 | `checker_bb.cpp` | A. Russell | 2.9 s | 779 s |
-
-`verify/verify_par.c` is a parallel version of the search in `verify.c`. The first two levels of the search tree are split into independent tasks that OpenMP runs on all cores, and every task runs to the end. It reads the text format. The file in this repository is the one used for these runs, byte for byte (SHA-256 `c6fbe84dcd63b57046adbde6cdbc37b8cd7c13affc1104933fb5eab49507504d`), and it was built with GCC 12.4.0.
 
 `checker_bb.cpp` is A. Russell's checker at the commit given above, run in its exhaustive mode without symmetry assumptions, with the same commands as for K163 and `--threads 64`. Its blue search visited 331,840,756,290 nodes for K515 and 195,488,077,862 nodes for K861.
 
-The `verify_par` runs can be repeated from this repository. This is a long run (the times above are for 64 threads), so `make verify` leaves it out and CI does not run it:
+### `verify_par.c` and the file that made the timed runs
+
+`verify_par` is a parallel version of the search in `verify.c`. The first two levels of the search tree are split into independent tasks that OpenMP runs on all cores, and every task runs to the end, so the node counts do not depend on the number of threads. It reads the text format.
+
+The runs above used `verify/verify_par-as-run.c`, kept here byte for byte (SHA-256 `c6fbe84dcd63b57046adbde6cdbc37b8cd7c13affc1104933fb5eab49507504d`). A later review found that its task clause `shared(g)` is undefined behaviour in OpenMP: `g` is a parameter of `split`, which returns without waiting for the tasks it creates, so a task can read `g` after that stack frame is gone. `verify/verify_par.c` (SHA-256 `0ef2547816c4ec0588bbd55c4502278b055e81c2b1fb964eb5dfff06ec642d84`) is the same file with that clause fixed, plus three small changes from the same review:
+
+```diff
+-    #pragma omp task firstprivate(next) shared(g)
++    #pragma omp task firstprivate(g, next, need, depth)
++  char fmt[32];
++  snprintf(fmt, sizeof fmt, " %%%ds", MAXN + 2);
+-    if (fscanf(f, " %1030s", row) != 1 || (int)strlen(row) != n) {
++    if (fscanf(f, fmt, row) != 1 || (int)strlen(row) != n) {
+-  if (fscanf(f, " %1030s", row) == 1) { printf("ERROR: extra data after row %d\nFAIL\n", n - 1); return 1; }
++  if (fscanf(f, fmt, row) == 1) { printf("ERROR: extra data after row %d\nFAIL\n", n - 1); return 1; }
+```
+
+The `fmt` change makes the width of a row read follow `MAXN`. It was fixed at 1030 characters, which is right for the default `MAXN` of 1024, so at the default nothing changes. The other two changes are in the header comment: the usage example now names `build/r7-13.txt`, and the note on the exit code covers the one-colour mode. `diff verify/verify_par-as-run.c verify/verify_par.c` shows all of it.
+
+The fixed file was not run again on K515 and K861. That is deliberate: we are not making further exhaustive runs on the two large colourings. Their results are confirmed independently by A. Russell's `checker_bb.cpp` in the table above. On 19 December 2026 both files were built with `cc -O3 -fopenmp` (GCC 14.2.0) and run on K149 and K163 with 1, 4 and 16 threads. Both gave the same output and the same node counts in every run, apart from the times:
+
+```text
+graph n = 149, 4281 red edges, 6745 blue edges
+red   K5   none    nodes 4950
+blue  K10  none    nodes 174430
+PASS: no red K5, no blue K10, so R(5,10) >= 150
+
+graph n = 163, 3856 red edges, 9347 blue edges
+red   K4   none    nodes 1693
+blue  K15  none    nodes 1519142
+PASS: no red K4, no blue K15, so R(4,15) >= 164
+```
+
+CI builds `verify_par.c` and runs it on K149 and K163.
+
+### Running `verify_par` on K515 and K861
+
+This is a long run (the times above are for 64 threads), so `make verify` leaves it out and CI does not run it:
 
 ```sh
 make verify-large
 ```
 
-It checks the file digests, writes `build/r7-13.txt` and `build/r10-12.txt` with `tools/g6_to_txt.py`, builds `verify/verify_par` with `cc -O3 -fopenmp`, and runs
+It checks the file digests, writes `build/r7-13.txt` and `build/r10-12.txt` with `tools/g6_to_txt.py`, builds `verify/verify_par` from `verify/verify_par.c` with `cc -O3 -fopenmp`, and runs
 
 ```sh
 ./verify/verify_par 7 13 build/r7-13.txt
 ./verify/verify_par 10 12 build/r10-12.txt
 ```
 
-`OMP_NUM_THREADS` sets the number of threads. Each run prints the search nodes and time for each colour and ends with
+`OMP_NUM_THREADS` sets the number of threads. Each run prints the search nodes and time for each colour. The two runs end with, respectively,
 
 ```text
 PASS: no red K7, no blue K13, so R(7,13) >= 516

@@ -72,7 +72,7 @@ Seven programs have been run on the colouring, and all agree. Four are in this r
 | Blue K9 | 314,250 |
 | Colour-preserving automorphisms | identity only |
 
-`python3 tools/properties.py graph/r5-10.txt` computes every number in this table, and the graph properties quoted in the paper, from the colouring file and prints them. `make check-properties` compares that output with the saved copy in `tools/expected-properties.txt`. The comparison with the colouring of Exoo and Tatarevic in the paper also needs their data file `g510.148`, from the data archive at <https://doi.org/10.37236/5254>, passed with `--compare`.
+`python3 tools/properties.py graph/r5-10.txt` computes every number in this table, and the K149 graph properties quoted in the papers, from the colouring file and prints them. `make check-properties` compares that output with the saved copy in `tools/expected-properties.txt`. The comparison with the colouring of Exoo and Tatarevic in the papers also needs their data file `g510.148`, from the data archive at <https://doi.org/10.37236/5254>, passed with `--compare`.
 
 ## Files
 
@@ -86,7 +86,8 @@ Seven programs have been run on the colouring, and all agree. Four are in this r
 | `verify/verify.c` | C checker, written separately. |
 | `verify/enumerate.c` | A second C program that lists every clique, with no pruning. |
 | `verify/verify_par.c` | The search of `verify.c` run in parallel with OpenMP, for the colourings of K515 and K861. |
-| `verify/CHECKS.md` | Every check that was run, with commands, output and timings, and the check of A. Russell's colouring. |
+| `verify/verify_par-as-run.c` | The earlier version of `verify_par.c` that made the timed runs on K515 and K861. `verify/CHECKS.md` gives the difference. |
+| `verify/CHECKS.md` | Every check that was run, with commands, timings, output where recorded, and the check of A. Russell's colouring. |
 | `tools/g6_to_txt.py` | Writes a graph6 file in the text format, which `enumerate.c` and `verify_par.c` read. |
 | `tools/properties.py` | Computes the graph properties in Table 1 and Remark 1 of `paper/r510.pdf` from the colouring and regenerates the appendix and figure. |
 | `tools/expected-properties.txt` | The saved output of that script, used by `make check-properties`. |
@@ -134,11 +135,11 @@ They were also found by computer search, with the same combination of Artemis an
 
 Two of the four bounds were also found by others, independently. A. Russell posted a different colouring for R(5,10) ≥ 150 on 8 December 2026 (see [An independent colouring](#an-independent-colouring)). W. Mitchell posted R(10,12) ≥ 862, with a different colouring of K861 and a Lean 4 proof, on 16 December 2026 (<https://doi.org/10.5281/zenodo.25281523>), three days after ours appeared on Leaps in Bounds.
 
-`make verify` checks the colouring of K163 with the three programs above. The two large colourings take much longer: `make verify-large` checks them with `verify/verify_par.c` on all cores (it needs a C compiler with OpenMP, such as GCC). On 64 threads of an AMD EPYC 7V13 the blue searches took 1533 s for K515 and 521 s for K861. A. Russell's checker `checker_bb.cpp` also confirms all three. [verify/CHECKS.md](verify/CHECKS.md) has the details.
+`make verify` checks the colouring of K163 with the three programs above. The two large colourings take much longer: `make verify-large` checks them with `verify/verify_par.c` on all cores (it needs a C compiler with OpenMP, such as GCC). The timed runs used an earlier version of that file, kept as `verify/verify_par-as-run.c`; on 64 threads of an AMD EPYC 7V13 their blue searches took 1533 s for K515 and 521 s for K861. A. Russell's checker `checker_bb.cpp` also confirms all three. [verify/CHECKS.md](verify/CHECKS.md) has the details.
 
 ## Licence
 
-The code (checkers, scripts and the viewer page) is under the Apache License 2.0, in [LICENSE](LICENSE). The colourings and the papers are under Creative Commons Attribution 4.0, in [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0). [NOTICE](NOTICE) lists which files fall under which, and the few files covered by neither. If you use the colouring, please cite the paper.
+The code (checkers, scripts and the viewer page) is under the Apache License 2.0, in [LICENSE](LICENSE). The colourings and the papers are under Creative Commons Attribution 4.0, in [LICENSE-CC-BY-4.0](LICENSE-CC-BY-4.0). [NOTICE](NOTICE) lists which files fall under which, and the few files covered by neither. If you use these colourings, please cite the paper.
 
 ## Authors
 

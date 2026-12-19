@@ -10,11 +10,11 @@
  * of threads.
  *
  *   cc -O3 -fopenmp -o verify_par verify_par.c
- *   ./verify_par 8 16 ../graph/r8-16.txt       (no red K_8, no blue K_16)
- *   ./verify_par 8 16 ../graph/r8-16.txt red   (one colour only: red or blue)
+ *   ./verify_par 7 13 ../build/r7-13.txt       (no red K_7, no blue K_13)
+ *   ./verify_par 7 13 ../build/r7-13.txt red   (one colour only: red or blue)
  *
  * Prints the number of search nodes and the time for each colour, then PASS or FAIL.
- * Exit code 0 iff the colouring has no red K_s and no blue K_t. */
+ * Exit code 0 iff no forbidden clique is found in the colour(s) checked. */
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -111,7 +111,7 @@ static void split(const set *g, set cand, int need, int depth) {
     int v = order[i];
     set next;
     for (int k = 0; k < words; k++) next.w[k] = cand.w[k] & g[v].w[k];
-    #pragma omp task firstprivate(next) shared(g)
+    #pragma omp task firstprivate(g, next, need, depth)
     split(g, next, need - 1, depth - 1);
     del(&cand, v);
   }
@@ -155,8 +155,10 @@ int main(int argc, char **argv) {
   words = (n + 63) / 64;
   static char row[MAXN + 8];
   static unsigned char m[MAXN][MAXN];
+  char fmt[32];
+  snprintf(fmt, sizeof fmt, " %%%ds", MAXN + 2);
   for (int i = 0; i < n; i++) {
-    if (fscanf(f, " %1030s", row) != 1 || (int)strlen(row) != n) {
+    if (fscanf(f, fmt, row) != 1 || (int)strlen(row) != n) {
       printf("ERROR: row %d is missing or has the wrong length\nFAIL\n", i); return 1;
     }
     for (int j = 0; j < n; j++) {
@@ -164,7 +166,7 @@ int main(int argc, char **argv) {
       m[i][j] = row[j] - '0';
     }
   }
-  if (fscanf(f, " %1030s", row) == 1) { printf("ERROR: extra data after row %d\nFAIL\n", n - 1); return 1; }
+  if (fscanf(f, fmt, row) == 1) { printf("ERROR: extra data after row %d\nFAIL\n", n - 1); return 1; }
   fclose(f);
   long red_edges = 0, blue_edges = 0;
   for (int i = 0; i < n; i++)

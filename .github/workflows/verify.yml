@@ -15,6 +15,11 @@ jobs:
         run: make selftest
       - name: Verify the K149 and K163 colourings with the three checkers
         run: make verify
+      - name: Build verify_par and run it on K149 and K163
+        run: |
+          make verify/verify_par
+          ./verify/verify_par 5 10 graph/r5-10.txt
+          ./verify/verify_par 4 15 build/r4-15.txt
       - name: Computed properties match the saved output
         run: make check-properties
       - name: Copies under docs/ match the originals
