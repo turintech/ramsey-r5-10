@@ -102,7 +102,9 @@ different colouring from ours: it has $4324$ red edges, and ours has $4281$.
 Our colouring was found on 4 December 2026; the repository \repo{} holds an RFC~3161
 timestamp token (FreeTSA) and an OpenTimestamps receipt anchored in Bitcoin,
 both of that date, for a manifest that records the SHA-256 digest of the
-colouring file. W.~Mitchell posted a different colouring of $K_{861}$ with no
+colouring file. The manifest also lists unpublished files and is available
+from the authors on request; the colouring file itself was timestamped on
+9 December 2026. W.~Mitchell posted a different colouring of $K_{861}$ with no
 red $K_{10}$ and no blue $K_{12}$, with $170\,184$ red edges and a Lean~4
 proof, on 16 December 2026~\cite{Mit}, three days after ours appeared on
 Leaps in Bounds.
@@ -244,7 +246,7 @@ $K_{149}$ & \texttt{verify.c} & authors & $0.02$ s \\
  & \texttt{enumerate.c} (no pruning) & authors & $0.2$ s \\
  & \texttt{properties.py} & authors & $7$ s \\
  & \texttt{check.c} & J.~A.~Liu~\cite{Liu} & $0.06$ s \\
- & \texttt{check\_kj.py} & J.~A.~Liu~\cite{Liu} & $0.05$ s \\
+ & \texttt{check\_kj.py} with \texttt{kcheck.c} & J.~A.~Liu~\cite{Liu} & $0.05$ s \\
  & \texttt{verify\_bounds.ipynb}, Ryzen~9 5900X & Google Research~\cite{GR} & $0.2$ s \\
 \midrule
 $K_{515}$ & \texttt{verify\_par.c} & authors & $<0.1$ s and $1533$ s \\
@@ -261,7 +263,9 @@ standard library and searches each colour for a clique of the forbidden size
 by branch and bound. \texttt{verify.c} was written separately; it reads the
 red graph in graph6 format~\cite{g6} and performs the same kind of search
 with bitsets. \texttt{verify\_par.c} is a parallel version of the same search
-for the two large colourings. \texttt{enumerate.c} uses no bounding at all:
+for the two large colourings; it reads the colouring as a matrix in the text
+format of Section~\ref{sec:files}, which \texttt{g6\_to\_txt.py} in the
+repository writes from a graph6 file. \texttt{enumerate.c} uses no bounding at all:
 it lists every red clique of size at most $s$ and every blue clique of size
 at most $t$ in increasing vertex order and counts them by size.
 \texttt{properties.py} computes the properties of the colouring of $K_{149}$
@@ -277,11 +281,15 @@ $195\,488\,077\,862$ nodes. The two checkers of J.~A.~Liu and the notebook of
 Google Research were run unchanged on the colouring of $K_{149}$, after
 converting it to their input formats.
 
-The programs of the authors, including \texttt{verify\_par.c}, and all four
-colourings are in the repository \repo, with the commands and the program
-versions, and the full output for $K_{149}$ and $K_{163}$. We used
-GCC~12.4.0 for $K_{515}$ and $K_{861}$, and GCC~14.2.0 and Python~3.12.3 for
-$K_{163}$.
+The programs of the authors and all four colourings are in the repository
+\repo, with the commands, the program versions, the full output for $K_{149}$
+and the output of our three programs for $K_{163}$. For \texttt{verify\_par.c}
+the repository holds both the version used for the timed runs on $K_{515}$ and
+$K_{861}$, as \texttt{verify\_par-as-run.c}, and a later version that fixes
+an OpenMP data-sharing clause; the two give the same output and node counts on
+$K_{149}$ and $K_{163}$. We used GCC~14.2.0 and Python~3.12.3 for $K_{149}$
+and $K_{163}$ (Python~3.8.10 and igraph~0.11.8 for the notebook of Google
+Research), and GCC~12.4.0 for $K_{515}$ and $K_{861}$.
 
 \section{Data files}\label{sec:files}
 
@@ -384,7 +392,7 @@ software repository, 2026.
 
 \bibitem{RusC}
 A.~Russell,
-\emph{checker\_bb.cpp}, in \emph{Lower bounds for classical Ramsey numbers},
+\emph{check/checker\_bb.cpp}, in \emph{Lower bounds for classical Ramsey numbers},
 software repository, commit \texttt{c4c84ccb}, 2026.
 \url{https://github.com/AlexxRussell/ramsey-lower-bounds}
 
