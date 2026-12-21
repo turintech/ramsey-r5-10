@@ -1,0 +1,21 @@
+R(5,10) >= 150 and three more Ramsey lower bounds: colourings, checkers and papers
+Copyright 2026 Leslie Kanthan, Mike Basios, Greg Lavender and Carl Ledbetter
+
+Code is licensed under the Apache License, Version 2.0 (file LICENSE):
+  verify/*.py, verify/*.c, tools/*.py, Makefile, .github/, docs/index.html,
+  docs/assets/*.js, docs/assets/style.css, and the copies of the checkers
+  under docs/files/.
+
+The colourings and the papers are licensed under the Creative Commons
+Attribution 4.0 International licence (file LICENSE-CC-BY-4.0):
+  graph/, paper/, docs/adjacency.png, tools/expected-properties.txt,
+  the copies of the graph files under docs/files/, and the documentation:
+  README.md, CITATION.cff, verify/CHECKS.md and timestamp/README.md.
+If you use these colourings, please cite the paper (see CITATION.cff).
+
+Not covered by either licence:
+  docs/assets/archivo-latin.woff2 is the Archivo font, under the SIL Open
+  Font License 1.1 (docs/assets/archivo-license.txt).
+  docs/assets/turintech.svg is the logo of TurinTech AI and stays its property.
+  The timestamp tokens, receipts and certificates in timestamp/ and
+  docs/proofs/ belong to their issuers.
